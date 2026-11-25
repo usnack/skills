@@ -1,0 +1,4 @@
+interface:
+  display_name: "프로젝트 교재 제작"
+  short_description: "커리큘럼과 프로젝트 기획, 참여기업 자료로 학생용 프로젝트 교재 제작"
+  default_prompt: "$project-material로 커리큘럼 정보, 프로젝트 기획서, 참여기업 연계 문서를 읽고 필요한 사항을 확인한 뒤 학생용 프로젝트 교재를 제작해줘."
