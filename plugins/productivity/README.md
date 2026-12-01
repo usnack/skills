@@ -5,7 +5,7 @@
 | 스킬 | 역할 |
 | --- | --- |
 | [intern](skills/intern/SKILL.md) | Notion과 Slack 조사, Orca worktree 작업, PR과 간결한 TASK.md 보고 |
-| [session-retro](skills/session-retro/SKILL.md) | 현재 세션을 회고하고 승인받은 스킬과 메모리 개선안을 반영 |
+| [session-retro](skills/session-retro/SKILL.md) | 현재 세션을 회고하고 스킬, 메모리, 프로젝트 문서의 개선안을 승인받아 반영 |
 
 세션을 마무리할 때 `$session-retro`를 호출합니다. 제안을 확인한 뒤 “1번과 3번만 반영해줘”처럼 선택합니다.
 
