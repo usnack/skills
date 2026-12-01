@@ -8,7 +8,7 @@
 | 플러그인 | 스킬 | 용도 |
 | --- | --- | --- |
 | [project](plugins/project/README.md) | init-module | 프로젝트 지식 문서와 모듈 구조 초기화·갱신 |
-| [productivity](plugins/productivity/README.md) | intern | 업무 맥락 조사, 1차 수행과 의사결정 보고 |
+| [productivity](plugins/productivity/README.md) | intern, session-retro | 업무 조사와 수행, 세션 회고 |
 | [learning-material](plugins/learning-material/README.md) | chapter-design, project-material | 단원 기획과 학생용 프로젝트 교재 제작 |
 
 ## Codex 플러그인 설치
