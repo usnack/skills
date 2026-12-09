@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "productivity",
-  "version": "26-12-09-1",
+  "version": "26-12-10-1",
   "description": "업무 조사, 선행 작업, 의사결정 보고와 세션 회고를 지원하는 스킬 모음",
   "author": {
     "name": "usnack"

@@ -19,10 +19,10 @@ description: Notion 페이지나 Slack URL에서 내부 링크까지 조사해 �
 
 파일을 쓰기 전에 `orca-cli` 스킬과 실행 환경에 맞는 CLI 가이드를 읽는다. CLI 명령과 옵션은 해당 가이드에서 확인한다. 원래 작업 공간의 브랜치, 커밋과 미커밋 변경은 그대로 보존한다. 기존 작업을 이어가는 요청이면 기록된 worktree와 PR을 먼저 확인하여 재사용한다. 아래 생성 절차는 새 작업에 적용한다.
 
-1. 현재 브랜치와 upstream을 확인하고 해당 원격을 fetch한다. 기본 기준은 **현재 브랜치가 추적하는 원격 브랜치의 최신 커밋**이다. upstream이 없거나 detached HEAD이면 원격과 기준 브랜치를 확인받는다. 기본 브랜치로 임의 변경하지 않는다.
+1. 작업 디렉터리를 바꾸기 전에 이 스킬을 호출한 Orca 워크스페이스의 종류와 ID를 확인한다. 이 워크스페이스가 새 worktree의 직속 부모다. 현재 브랜치와 upstream을 확인하고 해당 원격을 fetch한다. 기본 기준은 **현재 브랜치가 추적하는 원격 브랜치의 최신 커밋**이다. upstream이 없거나 detached HEAD이면 원격과 기준 브랜치를 확인받는다. 기본 브랜치로 임의 변경하지 않는다.
 2. 원격에 없는 로컬 커밋이 있는지 확인한다. 있다면 커밋 수와 짧은 요약을 제시하고 **작업 전에 푸시할지 묻고 답변을 기다린다**. 푸시를 선택하면 해당 브랜치만 일반 push하고 원격 반영을 확인한다. 거절하면 기존 원격 상태를 기준으로 진행한다. 원격과 분기되어 일반 push가 불가능하면 상태를 설명하고 처리 방향을 확인한다. 자동 rebase나 force push로 해결하지 않는다.
-3. 확인한 원격 커밋에서 새 작업 브랜치와 Orca에 등록된 독립 worktree를 만든다. raw `git worktree add` 대신 Orca CLI를 사용하고, 생성 시 기준 ref를 명시한다. staged, unstaged 변경과 untracked 파일은 복사하거나 stash로 옮기지 않는다. 별도 에이전트 실행은 필요하지 않다.
-4. 생성 결과의 worktree ID, 경로와 브랜치를 확인하고 이후 모든 파일 수정과 Git 작업을 그 경로에서 수행한다. Orca를 사용할 수 없으면 원래 체크아웃에 쓰지 말고 실패 원인과 필요한 조치를 알린다.
+3. 확인한 원격 커밋에서 새 작업 브랜치와 호출 워크스페이스의 자식 worktree를 만든다. `orca worktree create`에 Git 기준 ref를 `--base-branch`로 지정한다. 호출 위치가 worktree이면 `--parent-worktree worktree:<worktreeId>`, 폴더 워크스페이스이면 `--parent-worktree folder:<folderId>`로 앞에서 확인한 부모를 명시한다. staged, unstaged 변경과 untracked 파일은 복사하거나 stash로 옮기지 않는다. 별도 에이전트 실행은 필요하지 않다.
+4. 생성한 worktree의 부모가 호출 워크스페이스인지 확인한다. 새 worktree의 ID, 경로와 브랜치를 확인하고 이후 모든 파일 수정과 Git 작업을 그 경로에서 수행한다. Orca를 사용할 수 없으면 원래 체크아웃에 쓰지 말고 실패 원인과 필요한 조치를 알린다.
 
 원래 브랜치, upstream, 기준 커밋, 새 worktree ID와 경로를 작업 기록에 남긴다. PR 대상은 기준으로 사용한 원격 브랜치다.
 
