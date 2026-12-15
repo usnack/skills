@@ -111,7 +111,7 @@ if (command === "ask" || command === "finish") {
     res.setHeader("Referrer-Policy", "no-referrer");
     res.setHeader(
       "Content-Security-Policy",
-      "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'",
+      "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'",
     );
     try {
       check(
@@ -127,6 +127,13 @@ if (command === "ask" || command === "finish") {
           res.on("close", () => clients.delete(res));
           res.write("data: " + state() + "\n\n");
           return;
+        }
+        if (file === "mermaid.min.js") {
+          res.writeHead(200, {
+            "Content-Type": "text/javascript",
+            "Content-Encoding": "gzip",
+          });
+          return res.end(readFileSync(new URL("../assets/mermaid.min.js.gz", import.meta.url)));
         }
         const type = new Map([
           ["index.html", "text/html"],
