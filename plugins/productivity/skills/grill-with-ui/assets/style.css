@@ -1,0 +1,194 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f6f7f4;
+  color: #192d29;
+  font:
+    15px/1.6 system-ui,
+    sans-serif;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+header,
+footer,
+.actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+header {
+  background: #163934;
+  color: white;
+  padding: 17px 5%;
+  justify-content: space-between;
+  font-size: 20px;
+}
+header span,
+header small {
+  color: #b2ddd0;
+  font-size: 14px;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: 5%;
+  max-width: 1120px;
+  margin: auto;
+  padding: 38px 4%;
+}
+nav {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+  max-height: 90vh;
+  overflow: auto;
+}
+small {
+  font-weight: 700;
+  color: #147465;
+  letter-spacing: 0.1em;
+}
+button,
+textarea,
+label {
+  font: inherit;
+  color: inherit;
+  background: white;
+  border: 1px solid #d8e0dc;
+  border-radius: 10px;
+  padding: 11px 14px;
+}
+button,
+label {
+  cursor: pointer;
+}
+nav button {
+  display: block;
+  text-align: left;
+  width: 100%;
+  margin: 10px 0;
+  border-color: transparent;
+  background: transparent;
+}
+.current,
+label:has(:checked) {
+  background: #e3f4ed;
+  border-color: #18836c;
+}
+button:hover,
+label:hover {
+  border-color: #18836c;
+}
+h1,
+h2,
+p {
+  margin: 4px 0 16px;
+}
+h2 {
+  font-size: 21px;
+}
+section,
+.notice {
+  padding: 26px;
+  background: white;
+  border-radius: 16px;
+  margin-bottom: 20px;
+  border: 1px solid #e1e6e3;
+}
+label {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 8px 0;
+}
+input {
+  accent-color: #147465;
+}
+p,
+button,
+strong,
+h1,
+h2 {
+  white-space: pre-wrap;
+}
+p {
+  color: #566560;
+}
+label p {
+  margin: 3px 0 0;
+  font-size: 14px;
+}
+b {
+  font-size: 12px;
+  background: #147465;
+  color: white;
+  border-radius: 5px;
+  padding: 3px 7px;
+  margin-left: 10px;
+}
+.reason,
+.notice {
+  color: #13614f;
+  font-size: 14px;
+}
+.actions label {
+  font-size: 14px;
+  padding: 7px 10px;
+}
+textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 92px;
+  margin-top: 8px;
+}
+footer {
+  position: sticky;
+  bottom: 0;
+  background: #f6f7f4f7;
+  padding: 16px 0;
+  border-top: 1px solid #ccd6d0;
+}
+footer strong {
+  margin-right: auto;
+}
+.primary {
+  background: #126754;
+  color: white;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+@media (max-width: 760px) {
+  .layout {
+    display: block;
+    padding: 16px;
+  }
+  nav {
+    position: static;
+    display: flex;
+    gap: 6px;
+  }
+  nav small {
+    display: none;
+  }
+  nav button {
+    min-width: 132px;
+    font-size: 13px;
+  }
+  section {
+    padding: 16px;
+  }
+  footer {
+    font-size: 13px;
+  }
+  .actions {
+    gap: 4px;
+  }
+  .actions label {
+    padding: 6px;
+  }
+}
