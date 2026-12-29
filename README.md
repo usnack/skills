@@ -9,7 +9,7 @@
 | --- | --- | --- |
 | [project](plugins/project/README.md) | init-module | 프로젝트 지식 문서와 모듈 구조 초기화·갱신 |
 | [productivity](plugins/productivity/README.md) | intern, session-retro, grill-with-ui | 업무 조사와 수행, 세션 회고, 설계 인터뷰 |
-| [learning-material](plugins/learning-material/README.md) | chapter-design, project-material | 단원 기획과 학생용 프로젝트 교재 제작 |
+| [learning-material](plugins/learning-material/README.md) | chapter-design, project-material, reference-material-creator | 단원 기획, 프로젝트 교재 제작과 레퍼런스 교재 발행 |
 
 ## Codex 플러그인 설치
 

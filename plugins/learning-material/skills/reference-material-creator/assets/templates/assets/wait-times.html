@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>다섯 사람의 대기 시간</title>
+  <style>
+    body { margin: 1rem; font: 1rem/1.6 system-ui, sans-serif; color-scheme: light dark; }
+    input { width: min(100%, 22rem); display: block; }
+  </style>
+</head>
+<body>
+  <p>앞의 네 사람은 각각 3분, 4분, 5분, 8분을 기다렸습니다.</p>
+  <label for="wait">마지막 사람의 대기 시간 (8~30분)</label>
+  <input id="wait" type="range" min="8" max="30" value="30">
+  <output id="summary" for="wait">마지막 사람 30분 / 평균 10분 / 중앙값 5분</output>
+  <script>
+    const slider = document.getElementById("wait");
+    const summary = document.getElementById("summary");
+    slider.addEventListener("input", () => {
+      const minutes = Number(slider.value);
+      const mean = (3 + 4 + 5 + 8 + minutes) / 5;
+      summary.value = `마지막 사람 ${minutes}분 / 평균 ${mean}분 / 중앙값 5분`;
+    });
+  </script>
+</body>
+</html>

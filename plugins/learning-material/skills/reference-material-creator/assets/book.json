@@ -1,0 +1,18 @@
+{
+  "title": "과정명 훈련 교재",
+  "author": "저자명",
+  "publisher": "출판사명",
+  "date": "YYYY-MM-DD",
+  "url": "https://example.org/reader",
+  "notice": "본 PDF는 발행일 기준 교과목별 핵심 내용을 담고 있습니다. 단원별 세부 학습 페이지는 아래 디지털 교재에서 확인할 수 있습니다.",
+  "copyright": "승인된 저작권 안내",
+  "logo": "logo.png",
+  "watermark": "watermark.png",
+  "opacity": 0.075,
+  "fonts": "~/Library/Fonts",
+  "subjects": [
+    {"name": "교과목명", "chapters": [
+      {"title": "단원명", "pdf": "01.pdf"}
+    ]}
+  ]
+}
